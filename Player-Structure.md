@@ -29,3 +29,8 @@ pub struct Player {
     pub worldedit_clipboard: Option<WorldEditClipboard>,
 }
 ```
+To communicate with the player, you will need to use the 
+```rust 
+pub client: NetworkClient
+```
+Refer to the page "NetworkClient" for the methods.
