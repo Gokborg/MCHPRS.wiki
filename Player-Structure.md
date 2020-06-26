@@ -1,4 +1,5 @@
-`pub struct Player {
+```rust
+pub struct Player {
     pub uuid: u128,
     pub username: String,
     pub skin_parts: SkinParts,
@@ -26,4 +27,5 @@
     pub first_position: Option<BlockPos>,
     pub second_position: Option<BlockPos>,
     pub worldedit_clipboard: Option<WorldEditClipboard>,
-}`
+}
+```
