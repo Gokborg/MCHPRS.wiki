@@ -18,4 +18,4 @@ let player_abilities = C32PlayerAbilities {
                        }
                        .encode();
 ```
-This is an example I pulled from the speed command. Check player abilities from https://wiki.vg/Protocol to understand why I put what I did. Just look for "Player Abilities" on the wiki. Ok so now your like, well where did this struct come from. Also what does that encode function do. Settle down now, I'll show you exactly where it came from.
+This is an example I pulled from the speed command. Check player abilities from https://wiki.vg/Protocol to understand why I put what I did. Just look for "Player Abilities" on the wiki. Ok so now your like, well where did this struct come from. Also what does that encode function do. Settle down now, I'll show you exactly where it came from. Please go to "The glorious clientbound.rs"
