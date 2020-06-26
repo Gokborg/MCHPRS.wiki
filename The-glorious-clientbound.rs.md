@@ -1,4 +1,4 @@
-This massive collection of structs will give you the ability to send many types of packets found on the https://wiki.vg/Protocol. The format for the struct names is just `C + PACKET_ID + PACKET_NAME`. Each of these structures also have an implementation of the `encode` method.
+This massive collection of structs will give you the ability to send many types of packets found from https://wiki.vg/Protocol. The format for the struct names is just `C + PACKET_ID + PACKET_NAME`. Each of these structures also have an implementation of the `encode` method.
 
 Lets look at a snippet real quick:
 
