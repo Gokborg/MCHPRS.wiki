@@ -30,7 +30,9 @@ impl ClientBoundPacket for C26JoinGame {
         PacketEncoder::new(buf, 0x26)
     }
 ```
-You can see here that can see here that the struct does have an implementation for the encode function. What happens when you call encode method is a lot of `varint` and `boolean` and `long` etc.. get added onto a buffer. The encode method returns a `PacketEncoder` which you can pass into the following function: 
+This is just one of many packets you can send. Explore `clientbound.rs` to see all the other types of packets.
+
+Back to this example. You can see here that can see here that the struct does have an implementation for the encode function. What happens when you call encode method is a lot of `varint` and `boolean` and `long` etc.. get added onto a buffer. The encode method returns a `PacketEncoder` which you can pass into the following function: 
 ```rust
 pub fn send_packet(&mut self, data: &PacketEncoder)
 ```
