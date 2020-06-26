@@ -1,3 +1,5 @@
+Reference Player Structure first.
+
 The important methods from Network Client are:
 ```rust
 pub fn send_packet(&mut self, data: &PacketEncoder)
