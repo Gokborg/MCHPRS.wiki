@@ -1,0 +1,36 @@
+This massive collection of structs will give you the ability to send many types of packets found on the https://wiki.vg/Protocol. The format for the struct names is just `C + PACKET_ID + PACKET_NAME`. Each of these structures also have an implementation of the `encode` method.
+
+Lets look at a snippet real quick:
+
+```rust
+pub struct C26JoinGame {
+    pub entity_id: i32,
+    pub gamemode: u8,
+    pub dimention: i32,
+    pub hash_seed: i64,
+    pub max_players: u8,
+    pub level_type: String,
+    pub view_distance: i32,
+    pub reduced_debug_info: bool,
+    pub enable_respawn_screen: bool,
+}
+
+impl ClientBoundPacket for C26JoinGame {
+    fn encode(self) -> PacketEncoder {
+        let mut buf = Vec::new();
+        buf.write_int(self.entity_id);
+        buf.write_unsigned_byte(self.gamemode);
+        buf.write_int(self.dimention);
+        buf.write_long(self.hash_seed);
+        buf.write_unsigned_byte(self.max_players);
+        buf.write_string(16, &self.level_type);
+        buf.write_varint(self.view_distance);
+        buf.write_boolean(self.reduced_debug_info);
+        buf.write_boolean(self.enable_respawn_screen);
+        PacketEncoder::new(buf, 0x26)
+    }
+```
+You can see here that can see here that the struct does have an implementation for the encode function. What happens when you call encode method is a lot of `varint` and `boolean` and `long` etc.. get added onto a buffer. The encode method returns a `PacketEncoder` which you can pass into the following function: 
+```rust
+pub fn send_packet(&mut self, data: &PacketEncoder)
+```
